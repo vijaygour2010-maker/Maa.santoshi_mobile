@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maa Santoshi Mobile</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f1f3f6}
+header{background:#2874f0;color:white;padding:18px;text-align:center}
+header h2{margin:0}
+.search{padding:12px;background:white}
+.search input{width:100%;padding:13px;border:1px solid #ddd;border-radius:7px}
+nav{display:flex;justify-content:space-around;background:white;padding:13px;gap:10px}
+nav span{font-size:13px;font-weight:bold}
+.banner{background:#172554;color:white;padding:25px 15px;text-align:center}
+.banner h2{margin:0 0 8px}
+h3{padding:0 12px}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:10px}
+.product{background:white;padding:12px;border-radius:7px;text-align:center}
+.product img{width:100%;height:110px;object-fit:contain}
+.price{color:#16834a;font-weight:bold}
+button{background:#2874f0;color:white;border:0;padding:10px;border-radius:5px;cursor:pointer}
+.cart{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:12px;text-align:center;box-shadow:0 0 8px #aaa}
+footer{padding:55px 10px 70px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+<h2>🛍️ Maa Santoshi Mobile</h2>
+<p>Mobile Accessories Shopping Store</p>
+</header>
+<div class="search">
+<input id="search" placeholder="Search for products..." oninput="showProducts()">
+</div>
+<nav>
+<span>All Products</span>
+<span>Chargers</span>
+<span>Earbuds</span>
+<span>Accessories</span>
+</nav>
+<div class="banner">
+<h2>Welcome to Maa Santoshi Mobile</h2>
+<p>Best Accessories at Best Prices</p>
+</div>
+<h3>Popular Products</h3>
+<div class="products" id="products"></div>
+<div class="cart">🛒 Cart: <span id="count">0</span> Items</div>
+<footer>
+Maa Santoshi Mobile<br>
+Your Trusted Accessories Store
+</footer>
+<script>
+const items=[
+{name:"Charger",price:0},
+{name:"Data Cable",price:0},
+{name:"Earbuds",price:0},
+{name:"Neckband",price:0},
+{name:"Power Bank",price:0},
+{name:"Headphone",price:0},
+{name:"Speaker",price:0},
+{name:"Smart Watch",price:0},
+{name:"Mobile Cover",price:0},
+{name:"Mobile Stand",price:0}
+];
+let count=0;
+function showProducts(){
+let q=document.getElementById("search").value.toLowerCase();
+document.getElementById("products").innerHTML=
+items.filter(p=>p.name.toLowerCase().includes(q)).map((p,i)=>`
+<div class="product">
+<h3>${p.name}</h3>
+<p class="price">₹${p.price}</p>
+<button onclick="addCart()">Add to Cart</button>
+</div>`).join("");
+}
+function addCart(){
+count++;
+document.getElementById("count").innerText=count;
+}
+showProducts();
+</script>
+</body>
+</html>
